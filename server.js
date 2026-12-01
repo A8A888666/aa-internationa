@@ -40,12 +40,6 @@ if (missingVariables.length > 0) {
 
     "Missing environment variables: " + missingVariables.join(", ")
 
-  );
-
-}
-
-}
-
 const loginLimiter = rateLimit({
 
   windowMs: 15 * 60 * 1000,
@@ -67,8 +61,6 @@ function safeEqual(a, b) {
   return first.length === second.length &&
 
     crypto.timingSafeEqual(first, second);
-
-}
 
 app.get("/health", (req, res) => {
 
@@ -97,9 +89,6 @@ app.post("/api/admin/login", loginLimiter, (req, res) => {
       error: "Invalid username or password"
 
     });
-
-  }
-
   const token = jwt.sign(
 
     { role: "admin", username: ADMIN_USERNAME },
@@ -145,9 +134,6 @@ function requireAdmin(req, res, next) {
     ) {
 
       return res.status(403).json({ error: "Forbidden" });
-
-    }
-
     req.admin = data;
 
     next();
@@ -155,10 +141,6 @@ function requireAdmin(req, res, next) {
   } catch {
 
     return res.status(401).json({ error: "Unauthorized" });
-
-  }
-
-}
 
 app.get("/api/admin/me", requireAdmin, (req, res) => {
 
