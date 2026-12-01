@@ -31,7 +31,6 @@ const missingVariables = [];
 if (!ADMIN_USERNAME) missingVariables.push("ADMIN_USERNAME");
 
 if (!ADMIN_PASSWORD) missingVariables.push("ADMIN_PASSWORD");
-
 if (!JWT_SECRET) missingVariables.push("JWT_SECRET");
 
 if (missingVariables.length > 0) {
@@ -50,8 +49,6 @@ const loginLimiter = rateLimit({
 
   legacyHeaders: false
 
-});
-
 function safeEqual(a, b) {
 
   const first = Buffer.from(String(a));
@@ -65,9 +62,6 @@ function safeEqual(a, b) {
 app.get("/health", (req, res) => {
 
   res.json({ status: "ok" });
-
-});
-
 app.post("/api/admin/login", loginLimiter, (req, res) => {
 
   const { username, password } = req.body || {};
@@ -82,8 +76,6 @@ app.post("/api/admin/login", loginLimiter, (req, res) => {
 
     !safeEqual(password, ADMIN_PASSWORD)
 
-  ) {
-
     return res.status(401).json({
 
       error: "Invalid username or password"
@@ -97,8 +89,6 @@ app.post("/api/admin/login", loginLimiter, (req, res) => {
 
     { expiresIn: "2h" }
 
-  );
-
   res.json({
 
     message: "Login successful",
@@ -106,10 +96,6 @@ app.post("/api/admin/login", loginLimiter, (req, res) => {
     token,
 
     expiresIn: 7200
-
-  });
-
-});
 
 function requireAdmin(req, res, next) {
 
@@ -150,9 +136,6 @@ app.get("/api/admin/me", requireAdmin, (req, res) => {
 
     username: req.admin.username
 
-  });
-
-});
 
 app.listen(PORT, () => {
 
