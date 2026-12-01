@@ -146,7 +146,7 @@ function requireAdmin(req, res, next) {
 
 }
 
-app.get(”/api/admin/me“, requireAdmin, (req, res) => {
+app.get("/api/admin/me", requireAdmin, (req, res) => {
 
   res.json({
 
