@@ -26,9 +26,23 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
-if (!ADMIN_USERNAME || !ADMIN_PASSWORD || !JWT_SECRET) {
+const missingVariables = [];
 
-  throw new Error("Missing required server environment variables");
+if (!ADMIN_USERNAME) missingVariables.push("ADMIN_USERNAME");
+
+if (!ADMIN_PASSWORD) missingVariables.push("ADMIN_PASSWORD");
+
+if (!JWT_SECRET) missingVariables.push("JWT_SECRET");
+
+if (missingVariables.length > 0) {
+
+  throw new Error(
+
+    "Missing environment variables: " + missingVariables.join(", ")
+
+  );
+
+}
 
 }
 
