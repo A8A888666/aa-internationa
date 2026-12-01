@@ -1,22 +1,22 @@
-const express = require(”express“);
 
-const helmet = require(”helmet“);
 
-const rateLimit = require(”express-rate-limit“);
+const express = require("express");
 
-const jwt = require(”jsonwebtoken“);
+const helmet = require("helmet");
 
-const crypto = require(”crypto“);
+const rateLimit = require("express-rate-limit");
 
-require(”dotenv“).config();
+const jwt = require("jsonwebtoken");
+
+const crypto = require("crypto");
 
 const app = express();
 
 app.use(helmet());
 
-app.use(express.json({ limit: ”10kb“ }));
+app.use(express.json({ limit: "10kb" }));
 
-app.set(”trust proxy“, 1);
+app.set("trust proxy", 1);
 
 const PORT = process.env.PORT || 3000;
 
@@ -26,9 +26,9 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
-if (!ADMIN_USERNAME  !ADMIN_PASSWORD  !JWT_SECRET) {
+if (!ADMIN_USERNAME || !ADMIN_PASSWORD || !JWT_SECRET) {
 
-  throw new Error(”Missing required server environment variables“);
+  throw new Error("Missing required server environment variables");
 
 }
 
@@ -38,7 +38,7 @@ const loginLimiter = rateLimit({
 
   limit: 5,
 
-  standardHeaders: ”draft-7“,
+  standardHeaders: "draft-7",
 
   legacyHeaders: false
 
@@ -56,21 +56,21 @@ function safeEqual(a, b) {
 
 }
 
-app.get(”/health“, (req, res) => {
+app.get("/health", (req, res) => {
 
-  res.json({ status: ”ok“ });
+  res.json({ status: "ok" });
 
 });
 
-app.post(”/api/admin/login“, loginLimiter, (req, res) => {
+app.post("/api/admin/login", loginLimiter, (req, res) => {
 
   const { username, password } = req.body || {};
 
   if (
 
-    typeof username !== ”string“ ||
+    typeof username !== "string" ||
 
-    typeof password !== ”string“ ||
+    typeof password !== "string" ||
 
     !safeEqual(username, ADMIN_USERNAME) ||
 
@@ -80,7 +80,7 @@ app.post(”/api/admin/login“, loginLimiter, (req, res) => {
 
     return res.status(401).json({
 
-      error: ”Invalid username or password“
+      error: "Invalid username or password"
 
     });
 
@@ -88,17 +88,17 @@ app.post(”/api/admin/login“, loginLimiter, (req, res) => {
 
   const token = jwt.sign(
 
-    { role: ”admin“, username: ADMIN_USERNAME },
+    { role: "admin", username: ADMIN_USERNAME },
 
     JWT_SECRET,
 
-    { expiresIn: ”2h“ }
+    { expiresIn: "2h" }
 
   );
 
   res.json({
 
-    message: ”Login successful“,
+    message: "Login successful",
 
     token,
 
@@ -110,13 +110,13 @@ app.post(”/api/admin/login“, loginLimiter, (req, res) => {
 
 function requireAdmin(req, res, next) {
 
-  const header = req.headers.authorization || ”“;
+  const header = req.headers.authorization || "";
 
-  const token = header.startsWith(”Bearer “)
+  const token = header.startsWith("Bearer ")
 
     ? header.slice(7)
 
-    : ”“;
+    : "";
 
   try {
 
@@ -124,13 +124,13 @@ function requireAdmin(req, res, next) {
 
     if (
 
-      data.role !== ”admin“ ||
+      data.role !== "admin" ||
 
       data.username !== ADMIN_USERNAME
 
     ) {
 
-      return res.status(403).json({ error: ”Forbidden“ });
+      return res.status(403).json({ error: "Forbidden" });
 
     }
 
@@ -140,7 +140,7 @@ function requireAdmin(req, res, next) {
 
   } catch {
 
-    return res.status(401).json({ error: ”Unauthorized“ });
+    return res.status(401).json({ error: "Unauthorized" });
 
   }
 
