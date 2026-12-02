@@ -12,13 +12,13 @@ const crypto = require("crypto");
 
 const app = express();
 
+const PORT = process.env.PORT || 3000;
+
 app.use(helmet());
 
 app.use(express.json({ limit: "10kb" }));
 
 app.set("trust proxy", 1);
-
-const PORT = process.env.PORT || 3000;
 
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME;
 
@@ -31,6 +31,7 @@ const missingVariables = [];
 if (!ADMIN_USERNAME) missingVariables.push("ADMIN_USERNAME");
 
 if (!ADMIN_PASSWORD) missingVariables.push("ADMIN_PASSWORD");
+
 if (!JWT_SECRET) missingVariables.push("JWT_SECRET");
 
 if (missingVariables.length > 0) {
@@ -38,6 +39,10 @@ if (missingVariables.length > 0) {
   throw new Error(
 
     "Missing environment variables: " + missingVariables.join(", ")
+
+  );
+
+}
 
 const loginLimiter = rateLimit({
 
@@ -49,6 +54,8 @@ const loginLimiter = rateLimit({
 
   legacyHeaders: false
 
+});
+
 function safeEqual(a, b) {
 
   const first = Buffer.from(String(a));
@@ -59,9 +66,14 @@ function safeEqual(a, b) {
 
     crypto.timingSafeEqual(first, second);
 
+}
+
 app.get("/health", (req, res) => {
 
   res.json({ status: "ok" });
+
+});
+
 app.post("/api/admin/login", loginLimiter, (req, res) => {
 
   const { username, password } = req.body || {};
@@ -76,11 +88,16 @@ app.post("/api/admin/login", loginLimiter, (req, res) => {
 
     !safeEqual(password, ADMIN_PASSWORD)
 
+  ) {
+
     return res.status(401).json({
 
       error: "Invalid username or password"
 
     });
+
+  }
+
   const token = jwt.sign(
 
     { role: "admin", username: ADMIN_USERNAME },
@@ -89,6 +106,8 @@ app.post("/api/admin/login", loginLimiter, (req, res) => {
 
     { expiresIn: "2h" }
 
+  );
+
   res.json({
 
     message: "Login successful",
@@ -96,6 +115,10 @@ app.post("/api/admin/login", loginLimiter, (req, res) => {
     token,
 
     expiresIn: 7200
+
+  });
+
+});
 
 function requireAdmin(req, res, next) {
 
@@ -120,6 +143,9 @@ function requireAdmin(req, res, next) {
     ) {
 
       return res.status(403).json({ error: "Forbidden" });
+
+    }
+
     req.admin = data;
 
     next();
@@ -127,6 +153,10 @@ function requireAdmin(req, res, next) {
   } catch {
 
     return res.status(401).json({ error: "Unauthorized" });
+
+  }
+
+}
 
 app.get("/api/admin/me", requireAdmin, (req, res) => {
 
@@ -136,9 +166,12 @@ app.get("/api/admin/me", requireAdmin, (req, res) => {
 
     username: req.admin.username
 
+  });
+
+});
 
 app.listen(PORT, () => {
 
-  console.log(`AA International backend running on port ${PORT}`);
+  console.log("AA International backend running on port " + PORT);
 
 });
