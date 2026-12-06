@@ -11,7 +11,11 @@ const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 
 const app = express();
+app.use(cors({
 
+  origin: "https://a8a888666.github.io"
+
+}));
 const PORT = process.env.PORT || 3000;
 
 app.use(helmet());
