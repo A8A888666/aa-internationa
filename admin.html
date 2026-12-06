@@ -1,96 +1,42 @@
+
+
 <!DOCTYPE html>
 
-<html lang=”zh-CN“>
-admin.html
+<html lang="zh-CN">
+
 <head>
 
-<meta charset=”UTF-8“>
+<meta charset="UTF-8">
 
-<meta name=”viewport“ content=”width=device-width,initial-scale=1“>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>A8 INTERNATIONAL 管理后台</title>
+<title>AA INTERNATIONAL 管理后台</title>
 
 <style>
 
 *{box-sizing:border-box}
 
-body{
+body{margin:0;background:#080808;color:#f2d28a;font-family:Arial,sans-serif;padding:20px}
 
- margin:0;background:#090909;color:#f3d58e;
+.wrap{max-width:480px;margin:40px auto}
 
- font-family:Arial,”Microsoft YaHei“,sans-serif;
+h1{text-align:center;letter-spacing:2px}
 
-}
+.sub{text-align:center;color:#b99b60;margin-bottom:30px}
 
-header{
+.panel{background:#17130c;border:1px solid #8c6b2e;border-radius:14px;padding:22px}
 
- padding:20px 16px;background:#15110a;
+label{display:block;margin:14px 0 7px}
 
- border-bottom:1px solid #8b682c;
+input{width:100%;padding:14px;border:1px solid #80652f;border-radius:8px;background:#080808;color:white;font-size:16px}
 
-}
+button{width:100%;padding:14px;margin-top:18px;border:0;border-radius:8px;background:#d6ad58;color:#171008;font-size:16px;font-weight:bold}
 
-.logo{font-size:21px;font-weight:bold}
+.message{color:#ff9b82;text-align:center;min-height:24px;margin-top:12px}
 
-header p{font-size:12px;color:#b49a69;margin-bottom:0}
+.hidden{display:none}
 
-main{padding:16px;max-width:650px;margin:auto}
-
-h2{font-size:18px;margin:22px 0 12px}
-
-.grid{
-
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
-
-}
-
-.card{
-
- background:#19150e;border:1px solid #6c5128;
-
- border-radius:12px;padding:17px;
-
-}
-
-.card small{color:#bca77d}
-
-.number{font-size:23px;margin-top:10px;color:#ffe4a5}
-
-.menu{
-
- background:#19150e;border:1px solid #594522;
-
- border-radius:10px;padding:16px;margin-bottom:10px;
-
- display:flex;justify-content:space-between;
-
- align-items:center;
-
-}
-
-.menu strong{font-size:15px}
-
-.menu button{
-
- background:#b68b42;color:#100c06;
-
- border:0;border-radius:7px;padding:9px 12px;
-
- font-weight:bold;
-
-}
-
-.note{
-
- background:#241b0d;border-radius:10px;
-
- padding:14px;color:#c6ae7e;
-
- font-size:12px;line-height:1.7;margin-top:20px;
-
-}
-
-footer{text-align:center;padding:25px;color:#796849;font-size:11px}
+.item{padding:15px;margin-top:12px;background:#211b10;border-radius:8px}
 
 </style>
 
@@ -98,131 +44,173 @@ footer{text-align:center;padding:25px;color:#796849;font-size:11px}
 
 <body>
 
-<header>
+<div class="wrap">
 
- <div class=”logo“>A8 INTERNATIONAL</div>
+<h1>AA INTERNATIONAL</h1>
 
- <p>ADMIN CONTROL CENTER · 管理员控制中心</p>
+<div class="sub">管理员安全登录系统</div>
 
-</header>
+<div class="panel" id="loginPanel">
 
-<main>
+<h2>管理员登录</h2>
 
- <h2>数据总览</h2>
+<label>管理员账号</label>
 
- <div class=”grid“>
+<input id="username" autocomplete="username" placeholder="请输入管理员账号">
 
-  <div class=”card“>
+<label>管理员密码</label>
 
-   <small>演示用户数量</small>
+<input id="password" type="password" autocomplete="current-password" placeholder="请输入管理员密码">
 
-   <div class=”number“>0</div>
+<button id="loginBtn" onclick="login()">登录后台</button>
 
-  </div>
+<div class="message" id="message"></div>
 
-  <div class=”card“>
+</div>
 
-   <small>虚拟金币总量</small>
+<div class="panel hidden" id="dashboard">
 
-   <div class=”number“>888888</div>
+<h2>管理后台</h2>
 
-  </div>
+<div class="item">AA INTERNATIONAL 管理系统</div>
 
-  <div class=”card“>
+<div class="item">管理员身份：<span id="adminName"></span></div>
 
-   <small>游戏大厅</small>
+<div class="item">平台状态：已连接登录系统</div>
 
-   <div class=”number“>2</div>
+<div class="item">当前版本：虚拟金币娱乐演示版</div>
 
-  </div>
+<button onclick="logout()">退出管理员账号</button>
 
-  <div class=”card“>
+</div>
 
-   <small>系统状态</small>
-
-   <div class=”number“>演示版</div>
-
-  </div>
-
- </div>
-
- <h2>平台管理</h2>
-
- <div class=”menu“>
-
-  <strong>👥 用户管理</strong>
-
-  <button onclick=”demo(’用户管理‘)“>进入</button>
-
- </div>
-
- <div class=”menu“>
-
-  <strong>🪙 虚拟金币管理</strong>
-
-  <button onclick=”demo(’虚拟金币管理‘)“>进入</button>
-
- </div>
-
- <div class=”menu“>
-
-  <strong>🎁 每日奖励设置</strong>
-
-  <button onclick=”demo(’每日奖励设置‘)“>进入</button>
-
- </div>
-
- <div class=”menu“>
-
-  <strong>🀄 四川麻将管理</strong>
-
-  <button onclick=”demo(’四川麻将管理‘)“>进入</button>
-
- </div>
-
- <div class=”menu“>
-
-  <strong>🎮 游戏展示管理</strong>
-
-  <button onclick=”demo(’游戏展示管理‘)“>进入</button>
-
- </div>
-
- <div class=”menu“>
-
-  <strong>📢 公告管理</strong>
-
-  <button onclick=”demo(’公告管理‘)“>进入</button>
-
- </div>
-
- <div class=”note“>
-
-  安全提示：当前为管理员后台界面演示版。
-
-  尚未连接数据库、真实管理员账号或权限系统。
-
-  请勿在此输入真实用户资料或资金信息。
-
-  平台仅用于虚拟金币娱乐演示，不支持真钱充值提现。
-
- </div>
-
-</main>
-
-<footer>
-
- A8 INTERNATIONAL · ADMIN PANEL
-
-</footer>
+</div>
 
 <script>
 
-function demo(name){
+const API="https://aa-international-backend.onrender.com";
 
- alert(name+”：功能正在开发中，当前为界面演示。“);
+function showMessage(text){
+
+ document.getElementById("message").textContent=text;
 
 }
+
+async function login(){
+
+ const username=document.getElementById("username").value.trim();
+
+ const password=document.getElementById("password").value;
+
+ const btn=document.getElementById("loginBtn");
+
+ if(!username||!password){
+
+  showMessage("请输入管理员账号和密码");
+
+  return;
+
+ }
+
+ btn.disabled=true;
+
+ btn.textContent="正在登录...";
+
+ showMessage("");
+
+ try{
+
+  const response=await fetch(API+"/api/admin/login",{
+
+   method:"POST",
+
+   headers:{"Content-Type":"application/json"},
+
+   body:JSON.stringify({username,password})
+
+  });
+
+  const data=await response.json();
+
+  if(!response.ok||!data.token){
+
+   showMessage(data.error||"登录失败，请检查账号密码");
+
+   return;
+
+  }
+
+  sessionStorage.setItem("aa_admin_token",data.token);
+
+  await checkLogin();
+
+ }catch(error){
+
+  showMessage("无法连接服务器，请检查网络或服务器跨域设置");
+
+ }finally{
+
+  btn.disabled=false;
+
+  btn.textContent="登录后台";
+
+ }
+
+}
+
+async function checkLogin(){
+
+ const token=sessionStorage.getItem("aa_admin_token");
+
+ if(!token)return;
+
+ try{
+
+  const response=await fetch(API+"/api/admin/me",{
+
+   headers:{Authorization:"Bearer "+token}
+
+  });
+
+  if(!response.ok){
+
+   sessionStorage.removeItem("aa_admin_token");
+
+   return;
+
+  }
+
+  const data=await response.json();
+
+  document.getElementById("adminName").textContent=data.username||"管理员";
+
+  document.getElementById("loginPanel").classList.add("hidden");
+
+  document.getElementById("dashboard").classList.remove("hidden");
+
+ }catch(error){
+
+  showMessage("无法验证管理员身份，请检查网络或跨域设置");
+
+ }
+
+}
+
+function logout(){
+
+ sessionStorage.removeItem("aa_admin_token");
+
+ document.getElementById("dashboard").classList.add("hidden");
+
+ document.getElementById("loginPanel").classList.remove("hidden");
+
+ document.getElementById("password").value="";
+
+ showMessage("已经退出管理员账号");
+
+}
+
+checkLogin();
 
 </script>
 
