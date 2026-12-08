@@ -10,7 +10,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>AA INTERNATIONAL</title>
+<meta name="theme-color" content="#101010">
+
+<title>AA 国际 | AA INTERNATIONAL</title>
 
 <style>
 
@@ -18,137 +20,129 @@
 
 body{
 
- margin:0;
+ margin:0;background:#0b0b0b;color:#f5f1e8;
 
- background:#090909;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 
- color:#f5d78a;
-
- font-family:Arial,"Microsoft YaHei",sans-serif;
+ padding-bottom:85px
 
 }
 
 header{
 
- padding:22px 16px;
+ padding:22px 18px;display:flex;
 
- display:flex;
+ justify-content:space-between;align-items:center;
 
- justify-content:space-between;
-
- align-items:center;
-
- border-bottom:1px solid #76551e;
+ border-bottom:1px solid #39301e
 
 }
 
-.logo{font-size:21px;font-weight:bold;color:#e8c16b}
+.logo{color:#e2bd68;font-size:23px;font-weight:800}
 
-.login button{
+.logo small{display:block;font-size:10px;letter-spacing:3px}
 
- background:#b58a38;color:#080808;
+.actions button,.gold-btn{
 
- border:0;border-radius:20px;
+ border:1px solid #c9a653;background:#c9a653;
 
- padding:9px 15px;font-weight:bold;
+ color:#17120a;padding:10px 14px;border-radius:9px;
+
+ font-weight:bold
 
 }
 
-main{padding:16px;max-width:600px;margin:auto}
+.actions button:last-child{
+
+ background:transparent;color:#e2bd68;margin-left:5px
+
+}
+
+main{padding:18px;max-width:600px;margin:auto}
+
+.welcome{color:#c8b98f;font-size:14px;margin:8px 0 18px}
 
 .balance{
 
- background:linear-gradient(135deg,#38280e,#17110a);
+ background:linear-gradient(135deg,#302719,#17130d);
 
- border:1px solid #a77a2c;
+ border:1px solid #9b793c;border-radius:17px;
 
- border-radius:15px;
-
- padding:22px;text-align:center;
-
- margin-bottom:16px;
+ padding:22px;margin-bottom:25px
 
 }
 
-.balance h2{margin:8px;color:#fff0bd;font-size:30px}
+.balance-label{color:#d7c49a;font-size:13px}
 
-.small{font-size:13px;color:#c4a66c}
+.amount{font-size:34px;color:#f1ce79;font-weight:800;margin:10px 0}
 
-.reward{
-
- width:100%;padding:13px;
-
- background:#d6aa52;color:#171008;
-
- border:0;border-radius:9px;
-
- font-size:16px;font-weight:bold;
-
- margin-top:12px;
-
-}
+.note{font-size:11px;color:#b9aa8b}
 
 .section-title{
 
- font-size:18px;margin:24px 0 12px;
-
- color:#f2d18b;
+ font-size:19px;color:#e5c477;margin:25px 0 13px
 
 }
 
 .game{
 
- background:#17130d;
+ background:linear-gradient(120deg,#242019,#171717);
 
- border:1px solid #624a24;
+ border:1px solid #4a3b24;border-radius:15px;
 
- border-radius:12px;
+ padding:17px;margin-bottom:13px;
 
- padding:17px;margin-bottom:12px;
-
- display:flex;justify-content:space-between;
-
- align-items:center;
+ display:flex;align-items:center;gap:15px
 
 }
 
-.game h3{margin:0 0 7px;color:#ffe1a0}
+.game-icon{
 
-.game p{margin:0;font-size:12px;color:#bca77d}
+ width:76px;height:76px;border-radius:13px;
 
-.play{
+ display:flex;align-items:center;justify-content:center;
 
- background:#a87d35;color:#100d08;
-
- border:0;border-radius:7px;
-
- padding:9px 16px;font-weight:bold;
+ font-size:38px;background:linear-gradient(145deg,#80602d,#292016)
 
 }
 
-nav{
+.game-info{flex:1}
 
- position:fixed;bottom:0;left:0;right:0;
+.game-info h3{margin:0 0 7px;color:#f1d38a}
 
- background:#11100d;
+.game-info p{margin:0 0 10px;font-size:12px;color:#aaa}
 
- border-top:1px solid #59431e;
+.game button{
 
- display:flex;justify-content:space-around;
+ background:#c9a653;border:0;border-radius:8px;
 
- padding:13px 3px;
+ padding:9px 13px;font-weight:bold
 
 }
 
-nav span{font-size:12px;color:#d9bd82}
+.panel{
+
+ background:#191919;border:1px solid #38302a;
+
+ border-radius:14px;padding:17px;margin-top:20px
+
+}
+
+.panel p{font-size:13px;color:#bbb;line-height:1.8}
 
 footer{
 
- text-align:center;padding:25px 10px 85px;
+ position:fixed;bottom:0;left:0;width:100%;
 
- color:#786849;font-size:11px;
+ background:#151515;border-top:1px solid #493a25;
+
+ display:flex;justify-content:space-around;
+
+ padding:15px 5px;color:#d8bd7c;font-size:13px
 
 }
+
+footer a{color:inherit;text-decoration:none}
 
 button{cursor:pointer}
 
@@ -160,11 +154,13 @@ button{cursor:pointer}
 
 <header>
 
- <div class="logo">AA INTERNATIONAL</div>
+ <div class="logo">AA 国际<small>AA INTERNATIONAL</small></div>
 
- <div class="login">
+ <div class="actions">
 
-  <button onclick="showLogin()">登录 / 注册</button>
+  <button onclick="showMessage()">登录</button>
+
+  <button onclick="showMessage()">注册</button>
 
  </div>
 
@@ -172,129 +168,97 @@ button{cursor:pointer}
 
 <main>
 
- <div class="balance">
+ <div class="welcome">欢迎来到 AA INTERNATIONAL</div>
 
-  <div class="small">我的虚拟金币余额</div>
+ <section class="balance">
 
-  <h2 id="coins">888888</h2>
+  <div class="balance-label">我的虚拟金币余额</div>
 
-  <div class="small">仅供娱乐体验，不具有现金价值</div>
+  <div class="amount">0</div>
 
-  <button class="reward" onclick="claimReward()">
+  <div class="note">纯虚拟金币 · 娱乐演示版</div>
 
-   每日免费领取 888 金币
+ </section>
 
-  </button>
+ <div class="section-title">🎮 游戏大厅</div>
 
- </div>
+ <section class="game">
 
- <div class="section-title">♛ 麻将游戏大厅</div>
+  <div class="game-icon">🀄</div>
 
- <div class="game">
-
-  <div>
+  <div class="game-info">
 
    <h3>四川麻将</h3>
 
-   <p>血战到底 · 虚拟金币娱乐</p>
+   <p>血战到底 · 麻将专区</p>
+
+   <button onclick="showMessage()">进入大厅</button>
 
   </div>
 
-  <button class="play" onclick="comingSoon()">进入游戏</button>
+ </section>
 
- </div>
+ <section class="game">
 
- <div class="section-title">♛ PG 游戏展示</div>
+  <div class="game-icon">🎰</div>
 
- <div class="game">
+  <div class="game-info">
 
-  <div>
+   <h3>PG 游戏大厅</h3>
 
-   <h3>游戏展示大厅</h3>
+   <p>游戏展示 · 娱乐专区</p>
 
-   <p>更多娱乐内容即将开放</p>
-
-  </div>
-
-  <button class="play" onclick="comingSoon()">进入大厅</button>
-
- </div>
-
- <div class="section-title">♛ 用户中心</div>
-
- <div class="game">
-
-  <div>
-
-   <h3>个人账户</h3>
-
-   <p>登录、注册及账户资料</p>
+   <button onclick="showMessage()">查看游戏</button>
 
   </div>
 
-  <button class="play" onclick="showLogin()">打开</button>
+ </section>
 
- </div>
+ <section class="panel">
+
+  <div class="section-title">👤 用户中心</div>
+
+  <p>用户资料<br>
+
+  我的虚拟金币<br>
+
+  游戏记录<br>
+
+  账户安全</p>
+
+  <button class="gold-btn" onclick="showMessage()">进入用户中心</button>
+
+ </section>
+
+ <section class="panel">
+
+  <div class="section-title">关于 AA INTERNATIONAL</div>
+
+  <p>本平台为纯虚拟金币娱乐演示项目。
+
+  不涉及真实资金充值、提现或现金兑换。
+
+  虚拟金币由平台管理员按照规则管理。</p>
+
+ </section>
 
 </main>
 
 <footer>
 
- AA INTERNATIONAL<br><br>
+ <a href="#">首页</a>
 
- 纯虚拟金币娱乐演示版<br>
+ <a href="#game">游戏</a>
 
- 不支持真钱充值、提现或现金兑换
+ <a href="#user" onclick="showMessage()">我的</a>
 
 </footer>
 
-<nav>
-
- <span>首页</span>
-
- <span>麻将</span>
-
- <span>游戏</span>
-
- <span onclick="showLogin()">我的</span>
-
-</nav>
-
 <script>
 
-let coins=888888;
+function showMessage(){
 
-let claimed=false;
-
-function claimReward(){
-
- if(claimed){
-
-  alert("今天已经领取过了！");
-
-  return;
-
- }
-
- coins+=888;
-
- claimed=true;
-
- document.getElementById("coins").innerText=coins;
-
- alert("领取成功！获得888虚拟金币。");
-
-}
-
-function showLogin(){
-
- alert("AA INTERNATIONAL\n登录注册功能将在正式开发阶段接入。");
-
-}
-
-function comingSoon(){
-
- alert("游戏大厅正在开发中，敬请期待！");
+ alert("演示功能，正式账户系统正在开发中。");
 
 }
 
